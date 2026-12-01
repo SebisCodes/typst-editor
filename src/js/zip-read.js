@@ -7,7 +7,7 @@
  * 100 MB unpacked in all (a small ZIP can unpack to gigabytes).
  */
 
-import { ACCEPTED_FILES, FILE_TYPES, getExtension } from './document-files.js?v=7';
+import { ACCEPTED_FILES, FILE_TYPES, getExtension } from './document-files.js?v=8';
 import { readAsDataUrl } from './assets.js?v=7';
 
 const MEGABYTE = 1024 * 1024;

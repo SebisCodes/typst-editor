@@ -1,14 +1,15 @@
 /**
  * The compiler's problems above the code: the number of errors and warnings, and a list with
- * line, column, message and hints that can be hidden. A problem in the list leads to its place
+ * line, column, message and hints that can be hidden. A problem in the list selects its range
  * in the code.
  */
 
 import { escapeHtml } from './typst.js?v=8';
 import { state, ui, NARROW_SCREEN } from './state.js?v=3';
-import { showCodePosition } from './code-view.js?v=7';
-import { showSourceMark } from './source-mark.js?v=7';
-import { showPane } from './layout.js?v=7';
+import { showCodePosition } from './code-view.js?v=8';
+import { getProblemRange } from './problem-marks.js?v=1';
+import { showSourceMark } from './source-mark.js?v=8';
+import { showPane } from './layout.js?v=8';
 
 /** The most problems the list shows. */
 const MAX_LISTED_PROBLEMS = 60;
@@ -54,7 +55,8 @@ function showProblemOnClick(event) {
     if (!row) return;
     const problem = state.problems[+row.dataset.prob];
     if (NARROW_SCREEN.matches) showPane('code');
-    showCodePosition(Math.min(problem.pos, state.code.length), true, Math.min(Math.max(problem.end, problem.pos), state.code.length));
+    const range = getProblemRange(state.code, problem.pos, problem.end);
+    showCodePosition(range.start, true, range.end);
     showSourceMark();
 }
 

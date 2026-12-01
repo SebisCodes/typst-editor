@@ -12,8 +12,8 @@
 import { store } from './files.js?v=11';
 import { assets } from './assets.js?v=7';
 import { state, areas, showToast } from './state.js?v=3';
-import { setCode } from './history.js?v=7';
-import { showFileName } from './documents.js?v=7';
+import { setCode } from './history.js?v=8';
+import { showFileName } from './documents.js?v=8';
 
 const SETTINGS_KEY = 'typsteditor.v1';
 /** How long after typing the document is stored, in milliseconds. */

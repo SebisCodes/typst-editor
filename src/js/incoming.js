@@ -16,12 +16,12 @@ import { assets } from './assets.js?v=7';
 import { BLANK } from './samples.js?v=3';
 import { VIEWER } from './sync.js?v=25';
 import { state, ui, AI_DOCUMENT_NAME, showToast } from './state.js?v=3';
-import { setCode } from './history.js?v=7';
-import { startCompile, waitForCompile } from './compile.js?v=7';
-import { openDocument, openNewDocument } from './documents.js?v=7';
-import { renderInsertPanel } from './insert-panel.js?v=7';
-import { renderFilesTab } from './files-tab.js?v=7';
-import { stopTextEdit } from './text-edit.js?v=7';
+import { setCode } from './history.js?v=8';
+import { startCompile, waitForCompile } from './compile.js?v=8';
+import { openDocument, openNewDocument } from './documents.js?v=8';
+import { renderInsertPanel } from './insert-panel.js?v=8';
+import { renderFilesTab } from './files-tab.js?v=8';
+import { stopTextEdit } from './text-edit.js?v=8';
 
 
 /**

@@ -9,9 +9,9 @@
  */
 
 import { ui } from './state.js?v=3';
-import { undo, redo } from './history.js?v=7';
-import { showSourceMark } from './source-mark.js?v=7';
-import { addMarkup } from './code-insert.js?v=7';
+import { undo, redo } from './history.js?v=8';
+import { showSourceMark } from './source-mark.js?v=8';
+import { addMarkup } from './code-insert.js?v=8';
 
 const INDENT = '  ';
 /** The shortcuts with Ctrl (Cmd) that put markup around the selection. */

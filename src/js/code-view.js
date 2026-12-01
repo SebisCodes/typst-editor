@@ -10,12 +10,13 @@
 
 import { highlight, escapeHtml } from './typst.js?v=8';
 import { state, ui, areas, NARROW_SCREEN, LINE_HEIGHT, getLineStart } from './state.js?v=3';
-import { updateHistoryButtons, addHistoryStep } from './history.js?v=7';
-import { startCompileSoon, COMPILE_DELAY } from './compile.js?v=7';
-import { startSaveSoon } from './storage.js?v=7';
-import { showSourceMark, hideSourceMark } from './source-mark.js?v=7';
+import { updateHistoryButtons, addHistoryStep } from './history.js?v=8';
+import { startCompileSoon, COMPILE_DELAY } from './compile.js?v=8';
+import { startSaveSoon } from './storage.js?v=8';
+import { showSourceMark, hideSourceMark } from './source-mark.js?v=8';
 import { buildHighlightWithTemplateTags, convertTemplateTagsToLetters } from './template-tags.js?v=2';
 import { TEMPLATE_SYNTAX } from './typst-template.js?v=1';
+import { buildMarksHtml } from './problem-marks.js?v=1';
 
 /** Code longer than this is shown without highlighting. */
 const MAX_HIGHLIGHT_LENGTH = 600000;
@@ -81,30 +82,13 @@ export function renderStatus() {
 }
 
 /**
- * Draws a colored background behind each line of the document's own code with a problem.
+ * Draws the problem marks of the document's own code: a colored background behind each line
+ * with a problem and a wavy line under each problem's exact range.
  * @returns {void}
  */
 export function renderProblemMarks() {
-    const code = state.code;
-    const ranges = [];
-    const seen = new Set();
-    for (const problem of state.problems) {
-        if (problem.file) continue;
-        const lineStart = getLineStart(code, problem.pos);
-        if (seen.has(lineStart) || lineStart > code.length) continue;
-        seen.add(lineStart);
-        let lineEnd = code.indexOf('\n', lineStart);
-        if (lineEnd < 0) lineEnd = code.length;
-        ranges.push([lineStart, Math.max(lineEnd, lineStart + 1), problem.kind === 'error' ? 'err' : 'warn']);
-    }
-    ranges.sort((a, b) => a[0] - b[0]);
-    let html = '', last = 0;
-    for (const [start, end, className] of ranges) {
-        if (start < last) continue;
-        html += escapeHtml(code.slice(last, start)) + `<mark class="${className}">` + escapeHtml(code.slice(start, end) || ' ') + '</mark>';
-        last = end;
-    }
-    ui.marks.innerHTML = html + escapeHtml(code.slice(last)) + '\n';
+    const problems = state.problems.filter(problem => !problem.file).map(problem => ({ start: problem.pos, end: problem.end, kind: problem.kind }));
+    ui.marks.innerHTML = buildMarksHtml(state.code, problems);
 }
 
 /**

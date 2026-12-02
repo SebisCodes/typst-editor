@@ -22,12 +22,12 @@
  *   6. offer the test hook window.typstEditor.
  */
 
-import { createI18n } from './i18n.js?v=29';
+import { createI18n } from './i18n.js?v=30';
 import { createWrap } from './wrap.js?v=5';
 import { createAiStatus } from './aistatus.js?v=9';
 import { createSync, VIEWER } from './sync.js?v=26';
 import './export-menu.js?v=6';
-import { startConvert } from './convert-to.js?v=17';
+import { startConvert } from './convert-to.js?v=18';
 import { START } from './samples.js?v=3';
 import { store } from './files.js?v=12';
 import { assets } from './assets.js?v=8';

@@ -10,14 +10,14 @@
 
 import { formatString } from './typst-rules.js?v=3';
 import { findFileReferences } from './typst-code.js?v=3';
-import { store } from './files.js?v=11';
-import { assets, getFreeName, readAsDataUrl } from './assets.js?v=7';
+import { store } from './files.js?v=12';
+import { assets, getFreeName, readAsDataUrl } from './assets.js?v=8';
 import { state, areas, showToast } from './state.js?v=3';
-import { setCode } from './history.js?v=8';
-import { startCompile } from './compile.js?v=8';
-import { addSnippet } from './code-insert.js?v=8';
-import { renderInsertPanel } from './insert-panel.js?v=8';
-import { renderFilesTab } from './files-tab.js?v=8';
+import { setCode } from './history.js?v=9';
+import { startCompile } from './compile.js?v=9';
+import { addSnippet } from './code-insert.js?v=9';
+import { renderInsertPanel } from './insert-panel.js?v=9';
+import { renderFilesTab } from './files-tab.js?v=9';
 
 /** The media type of a file by its extension. */
 export const FILE_TYPES = {

@@ -7,11 +7,11 @@
  */
 
 import { state, ui, TYPING_FIELDS, DEFAULT_NAME, showToast } from './state.js?v=3';
-import { startCompile } from './compile.js?v=8';
-import { openNewDocument } from './documents.js?v=8';
-import { ACCEPTED_FILES, addDocumentFile } from './document-files.js?v=8';
-import { renderInsertPanel } from './insert-panel.js?v=8';
-import { readZipDocument } from './zip-read.js?v=8';
+import { startCompile } from './compile.js?v=9';
+import { openNewDocument } from './documents.js?v=9';
+import { ACCEPTED_FILES, addDocumentFile } from './document-files.js?v=9';
+import { renderInsertPanel } from './insert-panel.js?v=9';
+import { readZipDocument } from './zip-read.js?v=9';
 
 /** The largest .typ file opened as a document, in bytes. */
 const MAX_DOCUMENT_SIZE = 8 * 1024 * 1024;

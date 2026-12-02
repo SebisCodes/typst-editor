@@ -485,6 +485,7 @@ with sync_playwright() as pw:
         check_that(rp.locator('.picture-outline').is_visible() and xb and xb['width'] >= 24 and xb['height'] >= 24, tag + 'a click on a picture shows its outline and the X')
         check_that(xb and box['x'] < xb['x'] and xb['x'] + xb['width'] <= box['x'] + box['width'] + 0.5 and box['y'] - 0.5 <= xb['y'] < box['y'] + 10, tag + 'the X stands at the top right corner inside the picture')
         check_that(rp.evaluate(layout) == before, tag + 'the X and the outline move nothing on the pages')
+        check_that(rp.locator('#pages .source').count() == 0, tag + "the outline is the one frame: no frame of the code's place while the picture is selected")
         check_that(rp.locator('.picture-remove').get_attribute('title') == ('Bild entfernen' if width == 390 else 'Remove picture'), tag + 'the X is named in the language of the page')
         check_that(rp.locator('#code').is_visible() != (width < 860), tag + 'the click leads to the code (on a phone the pages stay)')
         rp.keyboard.press('Delete')

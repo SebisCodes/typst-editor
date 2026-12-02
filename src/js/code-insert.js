@@ -7,11 +7,11 @@
 
 import { findSetRule, getCodeWithArgument, formatString } from './typst-rules.js?v=3';
 import { state, ui, getElements, getLineStart } from './state.js?v=3';
-import { addHistoryStep } from './history.js?v=8';
-import { setCodeRange } from './typing.js?v=8';
-import { showSourceMark } from './source-mark.js?v=8';
-import { getFileKind } from './document-files.js?v=8';
-import { setSettingCode } from './settings-panel.js?v=8';
+import { addHistoryStep } from './history.js?v=9';
+import { setCodeRange } from './typing.js?v=9';
+import { showSourceMark } from './source-mark.js?v=9';
+import { getFileKind } from './document-files.js?v=9';
+import { setSettingCode } from './settings-panel.js?v=9';
 
 /** The markup that goes around the selection, by kind. */
 const WRAPS = { strong: ['*', '*'], emph: ['_', '_'], underline: ['#underline[', ']'], raw: ['`', '`'], math: ['$', '$'] };

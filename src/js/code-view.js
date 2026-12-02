@@ -10,10 +10,10 @@
 
 import { highlight, escapeHtml } from './typst.js?v=8';
 import { state, ui, areas, NARROW_SCREEN, LINE_HEIGHT, getLineStart } from './state.js?v=3';
-import { updateHistoryButtons, addHistoryStep } from './history.js?v=8';
-import { startCompileSoon, COMPILE_DELAY } from './compile.js?v=8';
-import { startSaveSoon } from './storage.js?v=8';
-import { showSourceMark, hideSourceMark } from './source-mark.js?v=8';
+import { updateHistoryButtons, addHistoryStep } from './history.js?v=9';
+import { startCompileSoon, COMPILE_DELAY } from './compile.js?v=9';
+import { startSaveSoon } from './storage.js?v=9';
+import { showSourceMark, hideSourceMark } from './source-mark.js?v=9';
 import { buildHighlightWithTemplateTags, convertTemplateTagsToLetters } from './template-tags.js?v=2';
 import { TEMPLATE_SYNTAX } from './typst-template.js?v=1';
 import { buildMarksHtml } from './problem-marks.js?v=1';

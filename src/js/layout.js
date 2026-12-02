@@ -1,15 +1,15 @@
 /**
  * The layout of the work area: the splitter between code and pages (dragged or moved with the
- * arrow keys, stored), the views of narrow screens (one at a time), the side panel (a column on
- * the desktop, closed at the start) and its tabs, and the close buttons of the dialogs.
+ * arrow keys, stored), the views of narrow screens (one at a time), the tabs of the side panel
+ * (its column is side-panel.js), and the close buttons of the dialogs.
  */
 
 import { openDialog } from './dialogs.js?v=5';
 import { state, ui, getElement, getElements, getNumberInRange } from './state.js?v=3';
-import { saveState } from './storage.js?v=8';
-import { moveCodeLayers } from './code-view.js?v=8';
-import { updateZoom } from './zoom.js?v=8';
-import { renderFilesTab } from './files-tab.js?v=8';
+import { saveState } from './storage.js?v=9';
+import { moveCodeLayers } from './code-view.js?v=9';
+import { updateZoom } from './zoom.js?v=9';
+import { renderFilesTab } from './files-tab.js?v=9';
 
 /** The smallest and largest share of the width the code takes. */
 const MIN_SPLIT = 0.15;
@@ -92,19 +92,15 @@ function showPanelTab(tab) {
 }
 
 /**
- * Opens or closes the side panel's column.
- * @param {boolean} isOpen - true to open it.
+ * Draws the Pictures tab when the side panel opens on it.
  * @returns {void}
  */
-export function showSidePanel(isOpen) {
-    ui.work.dataset.panel = isOpen ? 'open' : 'closed';
-    getElement('#btn-panel').setAttribute('aria-expanded', String(isOpen));
-    if (isOpen && !ui.pictures.hidden) renderFilesTab();
+export function renderOpenedPanel() {
+    if (!ui.pictures.hidden) renderFilesTab();
 }
 
 /**
- * Connects the splitter, the view tabs of narrow screens, the side panel's button and the tabs
- * of the side panel.
+ * Connects the splitter, the view tabs of narrow screens and the tabs of the side panel.
  * @returns {void}
  */
 export function startLayout() {
@@ -113,8 +109,6 @@ export function startLayout() {
     splitter.addEventListener('keydown', moveSplitterOnKey);
     getElements('[data-pane]').forEach(tab => tab.addEventListener('click', () => showPane(tab.dataset.pane)));
     getElements('[data-itab]').forEach(tab => tab.addEventListener('click', () => showPanelTab(tab)));
-    showSidePanel(false);
-    getElement('#btn-panel').addEventListener('click', () => showSidePanel(ui.work.dataset.panel !== 'open'));
 }
 
 /**

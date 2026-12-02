@@ -13,20 +13,20 @@
  * problems of the placeholders join the compiler's.
  */
 
-import { createCompiler } from './compiler.js?v=8';
+import { createCompiler } from './compiler.js?v=9';
 import { state, ui, areas } from './state.js?v=3';
-import { renderStatus, renderProblemMarks } from './code-view.js?v=8';
-import { showPages } from './pages.js?v=8';
+import { renderStatus, renderProblemMarks } from './code-view.js?v=9';
+import { showPages } from './pages.js?v=9';
 import { updateRuns } from './text-runs.js?v=4';
-import { showSourceMark } from './source-mark.js?v=8';
-import { renderProblems } from './problems.js?v=8';
-import { renderFilesTab } from './files-tab.js?v=8';
-import { renderOutline } from './outline.js?v=8';
-import { renderSettingsPanel } from './settings-panel.js?v=8';
+import { showSourceMark } from './source-mark.js?v=9';
+import { renderProblems } from './problems.js?v=9';
+import { renderFilesTab } from './files-tab.js?v=9';
+import { renderOutline } from './outline.js?v=9';
+import { renderSettingsPanel } from './settings-panel.js?v=9';
 import { TEMPLATE_SYNTAX, getTemplateProblems } from './typst-template.js?v=1';
 import { getCompileInput, getCompileView, setExampleViewFailed, EXAMPLE_VIEW } from './preview-views.js?v=1';
 import { convertCompileResult } from './typst-examples.js?v=1';
-import { renderTemplateControls } from './template-panel.js?v=5';
+import { renderTemplateControls } from './template-panel.js?v=6';
 
 /** How long the compile waits after a change, in milliseconds. */
 export const COMPILE_DELAY = 220;

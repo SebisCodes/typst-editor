@@ -15,15 +15,15 @@
 import { findPictures, getPictureMovedTo, getPictureMovedBeside, getPicturesSwapped, getPictureRemoved } from './typst-pictures.js?v=4';
 import { state, ui, NARROW_SCREEN, showToast, getNumberInRange, isCompiled } from './state.js?v=3';
 import { getPictureElements, getPictureCode, getPicturePlaces, getDropPlaces, getDropTarget } from './picture-places.js?v=5';
-import { setCode, addTypingStep } from './history.js?v=8';
-import { showCodePosition } from './code-view.js?v=8';
-import { isTextEditing } from './text-edit.js?v=8';
-import { showPane } from './layout.js?v=8';
+import { setCode, addTypingStep } from './history.js?v=9';
+import { showCodePosition } from './code-view.js?v=9';
+import { isTextEditing } from './text-edit.js?v=9';
+import { showPane } from './layout.js?v=9';
 import { getCopiedCodeRange } from './template-expansion.js?v=2';
 import { getElementPlace } from './text-runs.js?v=4';
-import { showSourceMark } from './source-mark.js?v=8';
-import { VIEWER } from './sync.js?v=25';
-import { startPictureRemover } from './picture-remove.js?v=1';
+import { hideSourceMark } from './source-mark.js?v=9';
+import { VIEWER } from './sync.js?v=26';
+import { startPictureRemover } from './picture-remove.js?v=2';
 
 /** How far a mouse or pen moves before the drag starts, in pixels. */
 const MOUSE_DRAG_DISTANCE = 4;
@@ -297,17 +297,18 @@ function findClickedPicture(target) {
 }
 
 /**
- * Leads the code to a picture's place, with the focus kept on the pages.
+ * Leads the code to a picture's place, with the focus kept on the pages; the picture's outline is
+ * the one frame on the pages while it is selected.
  * @param {Element} picture - the picture.
  * @param {boolean} openCode - true to show the code on a narrow screen.
  * @returns {void}
  */
 function showPictureCode(picture, openCode) {
+    hideSourceMark();
     if (openCode) showPane('code');
     const place = getElementPlace(picture, null) ?? (isPagesCurrent() ? getPictureCode(picture, findPictures(state.compiledCode), getPictureElements())?.at : null);
     if (place == null) return;
     showCodePosition(place, false);
-    showSourceMark(false, true);
 }
 
 /**

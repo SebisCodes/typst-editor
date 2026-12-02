@@ -16,10 +16,10 @@ const MAX_LISTED_PROBLEMS = 12;
 const MAX_SELECTION_LENGTH = 300;
 
 /** The instructions of the prompt: how to answer and what the editor has. */
-export const PROMPT_BASE = `You write Typst for my editor ${SITE}. It runs the real Typst compiler (0.14) in my browser and shows the compiled pages next to the code.
+export const PROMPT_BASE = `You write Typst for my editor ${SITE}. It runs the real Typst compiler (0.15) in my browser and shows the compiled pages next to the code.
 
 HOW TO ANSWER
-Write the complete document as Typst markup (#set rules at the top, then the text); it must compile with Typst 0.14 without errors. Keep my work unless I ask otherwise.
+Write the complete document as Typst markup (#set rules at the top, then the text); it must compile with Typst 0.15 without errors. Keep my work unless I ask otherwise.
 Send it as a link: ${SITE}#b64=<base64url of the UTF-8 text> (shorter: zlib-compress first and use #z=; without code: #typ=<URL-encoded text>). Open the link yourself if you can; otherwise give it to me - I click it or paste your whole answer into the editor.
 - New document: add &file=new&name=<short name>. Change one of my documents: add &file=<its exact name>.
 - Only add text at the end: send just that and add &mode=add.
@@ -27,7 +27,7 @@ Send it as a link: ${SITE}#b64=<base64url of the UTF-8 text> (shorter: zlib-comp
 - A link carries no pictures: use only the pictures in my document. If you need another one, tell me what it should show and the name to add it under, and use that name.
 
 WHAT THE EDITOR HAS
-Everything built into Typst 0.14: markup, math, tables, figures, #set and #show rules, scripting, references, footnotes, outline, bibliography. Fonts: Libertinus Serif (default), New Computer Modern, New Computer Modern Math, DejaVu Sans Mono, plus fonts I added to the document. No packages from Typst Universe (#import "@preview/…" fails): write what you need yourself. image("name"), csv("name"), json("name"), read("name") and bibliography("name") use the pictures and files I added to the document.`;
+Everything built into Typst 0.15: markup, math, tables, figures, #set and #show rules, scripting, references, footnotes, outline, bibliography. Fonts: Libertinus Serif (default), New Computer Modern, New Computer Modern Math, DejaVu Sans Mono, plus fonts I added to the document. No packages from Typst Universe (#import "@preview/…" fails): write what you need yourself. image("name"), csv("name"), json("name"), read("name") and bibliography("name") use the pictures and files I added to the document.`;
 
 /** About saving on the user's own server; left out when a page that holds the document opened the editor (it saves there by itself). */
 export const PROMPT_SAVING = `MY OWN SERVER (only if I ask about it)
@@ -92,7 +92,7 @@ function formatRemotePrompt(state, remote, makeNew) {
     const out = [];
     if (remote.base) {
         const know = getPromptPart('WHAT THE EDITOR HAS');
-        out.push(`You write for my Typst editor ${SITE}, inside the website "${remote.label}".\nWrite the complete document as Typst markup; it must compile with Typst 0.14 without errors. Keep my work unless I ask otherwise.${know ? '\n\n' + know : ''}`);
+        out.push(`You write for my Typst editor ${SITE}, inside the website "${remote.label}".\nWrite the complete document as Typst markup; it must compile with Typst 0.15 without errors. Keep my work unless I ask otherwise.${know ? '\n\n' + know : ''}`);
     }
     if (remote.prompt) out.push(formatSiteText('INSTRUCTIONS', remote.site, remote.label, remote.prompt));
     if (state.context && state.context.rules) out.push(formatSiteText('RULES', remote.site, remote.label, state.context.rules));

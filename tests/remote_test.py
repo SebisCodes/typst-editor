@@ -155,7 +155,7 @@ with tempfile.TemporaryDirectory() as d:
             m = re.search(r'POST (\S+)\n\s+Authorization: Bearer (\S+)', prompt)
             check_that(m is not None and m.group(1) == 'http://127.0.0.1:' + HP + '/api.php?a=submit', 'the prompt says where to POST')
             check_that('INSTRUCTIONS FROM THE WEBSITE 127.0.0.1:' + HP + ' ("Example Admin")\n```text\nWrite in German. Keep the [[placeholders]].\n```' in prompt, 'the page\'s prompt is in it, fenced and with its real origin')
-            check_that('Typst 0.14' in prompt and '#import "@preview/…" fails' in prompt and '\\\\' not in prompt.split('MY ')[0], 'the prompt describes the Typst editor, without doubled backslashes')
+            check_that('Typst 0.15' in prompt and '#import "@preview/…" fails' in prompt and '\\\\' not in prompt.split('MY ')[0], 'the prompt describes the Typst editor, without doubled backslashes')
             check_that('"target":"current"' in prompt and 'Change my document "Dossier 17"' in prompt, 'the prompt asks to change the current document')
             check_that('Old text.' in prompt and 'WHAT THE EDITOR HAS' in prompt and 'MY OWN SERVER' not in prompt, 'with the document and the editor\'s knowledge, without the webhook part')
             key = m.group(2) if m else ''

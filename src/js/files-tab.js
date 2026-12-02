@@ -8,15 +8,15 @@
 import { escapeHtml } from './typst.js?v=8';
 import { findFileReferences } from './typst-code.js?v=3';
 import { formatString } from './typst-rules.js?v=3';
-import { assets, getDataUrlBytes } from './assets.js?v=7';
+import { assets, getDataUrlBytes } from './assets.js?v=8';
 import { openConfirmation } from './dialogs.js?v=5';
 import { saveFile } from './util.js?v=3';
 import { state, ui, areas, NARROW_SCREEN } from './state.js?v=3';
-import { showCodePosition } from './code-view.js?v=8';
-import { startCompile } from './compile.js?v=8';
-import { addSnippet } from './code-insert.js?v=8';
-import { getExtension, getFileKind, isReferenceTo, getInsertCode, addDocumentFile, renameDocumentFile } from './document-files.js?v=8';
-import { showPane } from './layout.js?v=8';
+import { showCodePosition } from './code-view.js?v=9';
+import { startCompile } from './compile.js?v=9';
+import { addSnippet } from './code-insert.js?v=9';
+import { getExtension, getFileKind, isReferenceTo, getInsertCode, addDocumentFile, renameDocumentFile } from './document-files.js?v=9';
+import { showPane } from './layout.js?v=9';
 import { hasTemplatePlaceholder } from './template-tags.js?v=2';
 import { TEMPLATE_SYNTAX } from './typst-template.js?v=1';
 

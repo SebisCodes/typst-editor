@@ -115,7 +115,7 @@ function createTools(editor) {
         },
         {
             name: 'set_document',
-            description: 'Replaces the whole open document with new Typst code (it must compile with Typst 0.14; no packages from Typst Universe). Keep the user\'s existing work unless asked otherwise.',
+            description: 'Replaces the whole open document with new Typst code (it must compile with Typst 0.15; no packages from Typst Universe). Keep the user\'s existing work unless asked otherwise.',
             inputSchema: { type: 'object', properties: { typst: { type: 'string', description: 'The complete Typst code.' } }, required: ['typst'] },
             execute: setDocument,
         },

@@ -23,13 +23,13 @@
  *   3. render the pages as SVG and measure them.
  */
 
-import initCompiler, { TypstCompilerBuilder, TypstFontResolverBuilder } from '../vendor/typst/typst_ts_web_compiler.mjs?v=0.7.0';
-import initRenderer, { TypstRendererBuilder, CreateSessionOptions } from '../vendor/typst/typst_ts_renderer.mjs?v=0.7.0';
+import initCompiler, { TypstCompilerBuilder, TypstFontResolverBuilder } from '../vendor/typst/typst_ts_web_compiler.mjs?v=0.8.0-rc4';
+import initRenderer, { TypstRendererBuilder, CreateSessionOptions } from '../vendor/typst/typst_ts_renderer.mjs?v=0.8.0-rc4';
 import { setSource, getSyntaxLists, convertDiagnostics } from './worker-source.js?v=3';
 
 const SOURCE_FOLDER = new URL('../', import.meta.url);
 const MAIN = '/main.typ';
-const FONT_VERSION = '?v=0.14.2';
+const FONT_VERSION = '?v=0.15.1';
 const MAX_ERROR_LENGTH = 300;
 /** How many bytes of a font make its fingerprint. */
 const FINGERPRINT_SAMPLES = 4096;
@@ -134,9 +134,9 @@ function runWithoutEval(run) {
  * @returns {Promise<void>} settles when both are ready.
  */
 async function startCompiler() {
-    await initCompiler({ module_or_path: new URL('vendor/typst/typst_ts_web_compiler_bg.wasm?v=0.7.0', SOURCE_FOLDER) });
-    await initRenderer({ module_or_path: new URL('vendor/typst/typst_ts_renderer_bg.wasm?v=0.7.0', SOURCE_FOLDER) });
-    fonts = await (await fetch(new URL('fonts/fonts.json?v=1', SOURCE_FOLDER))).json();
+    await initCompiler({ module_or_path: new URL('vendor/typst/typst_ts_web_compiler_bg.wasm?v=0.8.0-rc4', SOURCE_FOLDER) });
+    await initRenderer({ module_or_path: new URL('vendor/typst/typst_ts_renderer_bg.wasm?v=0.8.0-rc4', SOURCE_FOLDER) });
+    fonts = await (await fetch(new URL('fonts/fonts.json?v=2', SOURCE_FOLDER))).json();
     const builder = runWithoutEval(() => new TypstCompilerBuilder());
     await builder.set_access_model(ACCESS_CONTEXT, ...ACCESS_MODEL);
     await builder.set_package_registry(ACCESS_CONTEXT, () => { throw new Error('packages are not downloaded'); });

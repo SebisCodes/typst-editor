@@ -5,30 +5,30 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 This product bundles the following third-party parts:
 
-typst.ts 0.7.0 with the Typst compiler 0.14.2
+typst.ts 0.8.0-rc4 with the Typst compiler 0.15.1
   Copyright: Myriad-Dreamin and the typst.ts contributors (typst.ts);
              The Typst Project Developers (Typst)
   License: Apache-2.0 (src/vendor/typst/LICENSE); the attribution notices of the Typst
            compiler are in src/vendor/typst/NOTICE
   Source: https://github.com/Myriad-Dreamin/typst.ts, https://github.com/typst/typst
   Paths: src/vendor/typst/ (the npm packages @myriaddreamin/typst-ts-web-compiler and
-         @myriaddreamin/typst-ts-renderer 0.7.0, unchanged)
+         @myriaddreamin/typst-ts-renderer 0.8.0-rc4, unchanged)
   The WebAssembly files also contain the Rust crates typst.ts and Typst are built on, each
   under its own license. The complete list of crates and versions of the build is the
-  Cargo.lock of typst.ts 0.7.0
-  (https://github.com/Myriad-Dreamin/typst.ts/blob/v0.7.0/Cargo.lock); each crate declares
+  Cargo.lock of typst.ts 0.8.0-rc4
+  (https://github.com/Myriad-Dreamin/typst.ts/blob/v0.8.0-rc4/Cargo.lock); each crate declares
   its license in its manifest, and its license texts are in its source package on crates.io.
   The crates named inside the WebAssembly files are, as their manifests declare:
   - MIT, Apache-2.0, or MIT or Apache-2.0 at your choice: most of them, among them serde,
-    regex, rustybuzz, resvg, usvg, image, hayagriva, citationberg, krilla, wasmi, rkyv and
-    syntect;
+    regex, rustybuzz, resvg, usvg, image, hayagriva, citationberg, krilla, wasmi, rkyv,
+    syntect and the hayro crates;
   - Apache-2.0: the crates of Typst itself, typst-assets, codex, ciborium, ciborium-ll and
-    the hayro crates;
+    the tinymist crates;
   - BSD-2-Clause: kamadak-exif, mutate_once;
   - BSD-3-Clause: tiny-skia, tiny-skia-path; BSD-3-Clause or Apache-2.0: moxcms, pxfm;
-  - Zlib: slotmap, zlib-rs; Zlib, MIT or Apache-2.0: bytemuck, tinyvec, zune-core,
-    zune-jpeg;
-  - Unicode-3.0: icu_collections, icu_normalizer, icu_provider_blob, icu_segmenter, zerovec;
+  - Zlib: zlib-rs; Zlib, MIT or Apache-2.0: bytemuck, tinyvec, zune-core, zune-jpeg;
+  - Unicode-3.0: icu_collator, icu_collections, icu_locale_core, icu_normalizer,
+    icu_provider, icu_segmenter, litemap, zerotrie, zerovec;
   - Unlicense or MIT: aho-corasick, memchr, csv, csv-core;
   - 0BSD or CC0-1.0: roman-numerals-rs.
   Typst is a trademark of Typst GmbH; this editor is not made by Typst GmbH.
@@ -40,7 +40,7 @@ Icons drawn after Lucide icons: undo-2, redo-2, sun, chevron-down, chevron-left,
           https://github.com/feathericons/feather
   Paths: the inline SVG icons of the page templates in src/templates/
 
-The fonts below are the ones the Typst compiler ships (typst-assets 0.14.2,
+The fonts below are the ones the Typst compiler ships (typst-assets 0.15.1,
 https://github.com/typst/typst-assets); their license texts are in src/fonts/LICENSE.txt.
 
 Libertinus Serif 7.051
@@ -50,9 +50,12 @@ Libertinus Serif 7.051
   Source: https://github.com/alerque/libertinus
   Paths: src/fonts/LibertinusSerif-*.otf
 
-New Computer Modern (text and math)
+New Computer Modern 8.1.1 (text and math)
   Copyright: Antonis Tsolomitis
-  License: GUST Font License 1.0, which grants LPPL-1.3c or later (src/fonts/LICENSE.txt)
+  License: GUST Font License 1.0, which grants LPPL-1.3c or later, for every file but
+           NewCM10-Regular.otf; GPL-3.0-or-later with the Font Exception and the
+           Distribution Exception of New Computer Modern for NewCM10-Regular.otf
+           (src/fonts/LICENSE.txt)
   Source: https://ctan.org/pkg/newcomputermodern
   Paths: src/fonts/NewCM10-*.otf, src/fonts/NewCMMath-*.otf
 

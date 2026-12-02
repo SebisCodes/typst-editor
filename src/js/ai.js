@@ -18,7 +18,7 @@ import { openDialog } from './dialogs.js?v=5';
 import { readHash, findLinks, readLink } from './ai-links.js?v=2';
 import { createTabChannel, createRequestId, findEditorTab, sendToTab } from './ai-tabs.js?v=3';
 import { isKeyInPrompt, isAnswerFromPage, getPageTexts } from './prompt-parts.js?v=1';
-import { getPrompt } from './ai-prompt.js?v=3';
+import { getPrompt } from './ai-prompt.js?v=4';
 
 const BROKEN = 'The document in this link is incomplete or damaged. If the AI\'s link was split over several lines (as in a terminal), copy the whole answer and paste it into the editor with Ctrl+V - the editor joins the lines.';
 const FRAMED_STEP = 'The AI answers with a link: <b>paste its whole answer below</b> (a clicked link opens a separate editor). <b>Undo</b> takes it back.';

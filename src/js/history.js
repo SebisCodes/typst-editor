@@ -6,12 +6,12 @@
  * Each document keeps its own history while the page is open (documents.js).
  */
 
-import { assets } from './assets.js?v=7';
+import { assets } from './assets.js?v=8';
 import { state, ui, areas, getElement, showToast } from './state.js?v=3';
-import { renderCode } from './code-view.js?v=8';
-import { startCompile } from './compile.js?v=8';
-import { saveState } from './storage.js?v=8';
-import { renderFilesTab } from './files-tab.js?v=8';
+import { renderCode } from './code-view.js?v=9';
+import { startCompile } from './compile.js?v=9';
+import { saveState } from './storage.js?v=9';
+import { renderFilesTab } from './files-tab.js?v=9';
 
 /** The most undo steps kept per document. */
 const MAX_HISTORY = 300;

@@ -6,11 +6,11 @@
 
 import { state, ui, NARROW_SCREEN, isCompiled } from './state.js?v=3';
 import { getRunAtPlace, getRunOfElement, getElementPlace, getTextBox } from './text-runs.js?v=4';
-import { showCodePosition } from './code-view.js?v=8';
-import { updatePageLabel, VIEW_LINE_DIVISOR } from './zoom.js?v=8';
-import { isTextEditing, isTextEditPending } from './text-edit.js?v=8';
-import { showPane } from './layout.js?v=8';
-import { handlePictureClick } from './picture-remove.js?v=1';
+import { showCodePosition } from './code-view.js?v=9';
+import { updatePageLabel, VIEW_LINE_DIVISOR } from './zoom.js?v=9';
+import { isTextEditing, isTextEditPending } from './text-edit.js?v=9';
+import { showPane } from './layout.js?v=9';
+import { handlePictureClick, isPictureSelected } from './picture-remove.js?v=2';
 
 /** The frame is not shown when the cursor is this far past the end of the run before it. */
 const MAX_MARK_DISTANCE = 400;
@@ -22,14 +22,15 @@ const VIEW_MARGIN_BOTTOM = 40;
 const frame = createFrame();
 
 /**
- * Frames the text at the code's cursor on the page, while the code has the focus (or always).
+ * Frames the text at the code's cursor on the page, while the code has the focus (or always);
+ * while a picture is selected its outline is the frame on the pages.
  * @param {boolean} [scroll] - true to scroll the frame into view.
  * @param {boolean} [always] - true to frame it also when the code has no focus.
  * @returns {void}
  */
 export function showSourceMark(scroll = true, always = false) {
     hideSourceMark();
-    if (document.activeElement !== ui.ta && !always) return;
+    if (isPictureSelected() || (document.activeElement !== ui.ta && !always)) return;
     const place = ui.ta.selectionStart;
     const run = getRunAtPlace(place);
     if (!run || !run.element.isConnected || place > run.end + MAX_MARK_DISTANCE) return;

@@ -9,18 +9,18 @@
  *   3. show it from the top, compile it, and compile again once its files are read.
  */
 
-import { store } from './files.js?v=11';
-import { assets } from './assets.js?v=7';
+import { store } from './files.js?v=12';
+import { assets } from './assets.js?v=8';
 import { START, TEMPLATES, BLANK } from './samples.js?v=3';
 import { openConfirmation } from './dialogs.js?v=5';
 import { state, ui, areas, DEFAULT_NAME, NARROW_SCREEN, getElement, getElements, showToast } from './state.js?v=3';
-import { setCode, addHistoryStep, updateHistoryButtons, undo, redo } from './history.js?v=8';
-import { startCompile } from './compile.js?v=8';
-import { saveWaitingEdits } from './storage.js?v=8';
-import { showCodePosition } from './code-view.js?v=8';
-import { isTextEditing, stopTextEdit } from './text-edit.js?v=8';
-import { renderInsertPanel } from './insert-panel.js?v=8';
-import { createFilesDialog } from './files-dialog.js?v=4';
+import { setCode, addHistoryStep, updateHistoryButtons, undo, redo } from './history.js?v=9';
+import { startCompile } from './compile.js?v=9';
+import { saveWaitingEdits } from './storage.js?v=9';
+import { showCodePosition } from './code-view.js?v=9';
+import { isTextEditing, stopTextEdit } from './text-edit.js?v=9';
+import { renderInsertPanel } from './insert-panel.js?v=9';
+import { createFilesDialog } from './files-dialog.js?v=5';
 
 const STORAGE_FULL = 'The browser storage is full - delete or download documents under "My documents" first';
 /** The lines a start over keeps at the top: rules, imports, definitions and comments. */

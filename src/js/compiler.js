@@ -15,11 +15,11 @@
  * written and the view's key.
  */
 
-import { getDataUrlBytes } from './assets.js?v=7';
+import { getDataUrlBytes } from './assets.js?v=8';
 
 /** The longest a compile may take, in milliseconds. */
 const TIME_LIMIT = 20000;
-const WORKER_URL = './worker.js?v=5';
+const WORKER_URL = './worker.js?v=6';
 
 /**
  * What the worker returns for a compile (worker.js), or a crash.

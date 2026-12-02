@@ -5,15 +5,15 @@
 
 import { escapeHtml } from './typst.js?v=8';
 import { ui, getElement } from './state.js?v=3';
-import { addSnippet, isInMath, addSnippetByKey } from './code-insert.js?v=8';
-import { renderFilesTab } from './files-tab.js?v=8';
+import { addSnippet, isInMath, addSnippetByKey } from './code-insert.js?v=9';
+import { renderFilesTab } from './files-tab.js?v=9';
 
 const GREEK = 'alpha beta gamma delta epsilon epsilon.alt zeta eta theta theta.alt iota kappa lambda mu nu xi pi rho sigma tau upsilon phi phi.alt chi psi omega Gamma Delta Theta Lambda Xi Pi Sigma Phi Psi Omega'.split(' ');
 /** The letter each name of GREEK shows, in the same order. */
 const GREEK_LETTERS = 'αβγδϵεζηθϑικλμνξπρστυϕφχψωΓΔΘΛΞΠΣΦΨΩ';
 /** The symbols: [Typst name, character]. */
 const SYMBOLS = [['<=', '≤'], ['>=', '≥'], ['!=', '≠'], ['approx', '≈'], ['equiv', '≡'], ['tilde.op', '∼'], ['plus.minus', '±'], ['times', '×'], ['dot.op', '·'], ['div', '÷'],
-    ['oo', '∞'], ['diff', '∂'], ['nabla', '∇'], ['in', '∈'], ['in.not', '∉'], ['subset', '⊂'], ['subset.eq', '⊆'], ['union', '∪'], ['inter', '∩'], ['emptyset', '∅'],
+    ['oo', '∞'], ['partial', '∂'], ['nabla', '∇'], ['in', '∈'], ['in.not', '∉'], ['subset', '⊂'], ['subset.eq', '⊆'], ['union', '∪'], ['inter', '∩'], ['emptyset', '∅'],
     ['forall', '∀'], ['exists', '∃'], ['not', '¬'], ['and', '∧'], ['or', '∨'], ['->', '→'], ['=>', '⇒'], ['<=>', '⇔'], ['|->', '↦'], ['<-', '←'],
     ['RR', 'ℝ'], ['NN', 'ℕ'], ['ZZ', 'ℤ'], ['QQ', 'ℚ'], ['CC', 'ℂ'], ['dots.h', '…'], ['dots.c', '⋯'], ['compose', '∘'], ['angle', '∠'], ['perp', '⊥']];
 

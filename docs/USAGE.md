@@ -10,7 +10,7 @@ your documents stay there unless you send them somewhere yourself.
 
 ## What it can do
 
-- The Typst 0.14 compiler as WebAssembly in a worker, so typing stays smooth; nothing is
+- The Typst 0.15 compiler as WebAssembly in a worker, so typing stays smooth; nothing is
   loaded from other servers.
 - Everything Typst has: markup, math, tables, figures, references, footnotes, outline,
   bibliography, `#set` and `#show` rules, scripting.
@@ -33,8 +33,8 @@ your documents stay there unless you send them somewhere yourself.
 ## Side panel
 
 The side panel holds the document settings, Insert, Pictures and the Outline. The button at the top
-right of the work area opens it as a column right of the pages, which get narrower, and closes it again; it
-is closed when the editor opens. On a phone it is the view **Edit**.
+right of the work area opens it as a column right of the pages, which get narrower, and closes it again; the
+editor remembers whether it is open and shows it closed on the first visit. On a phone it is the view **Edit**.
 
 ## Templates with placeholders
 
